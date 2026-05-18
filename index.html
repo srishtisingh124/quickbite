@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBite — Food Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="logo">Quick<span>Bite</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">⚡ 30-min delivery</div>
+    <h1>Crave it?<br>We'll <em>deliver</em> it.</h1>
+    <p>Hot meals from top local restaurants brought straight to your door. Fresh, fast, and ridiculously delicious.</p>
+    <a href="#menu" class="hero-cta">🍽️ Browse Menu</a>
+  </div>
+  <div class="hero-emoji">🍔</div>
+</section>
+
+<!-- ── SEARCH ── -->
+<div class="search-bar" id="menu">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search food (e.g. pizza, burger…)" oninput="filterMenu()">
+    <button onclick="filterMenu()">🔍</button>
+  </div>
+</div>
+
+<!-- ── CATEGORIES ── -->
+<div class="section">
+  <h2 class="section-title">What's on the menu?</h2>
+  <div class="categories" id="categories"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <div class="no-results" id="noResults" style="display:none;">
+    <div class="nr-emoji">😢</div>
+    <p>No items found. Try a different search!</p>
+  </div>
+</div>
+
+<!-- ── CART SIDEBAR ── -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart 🛒</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <div class="delivery-note">🚚 Free delivery on orders above ₹299</div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="placeOrder()">Place Order →</button>
+  </div>
+</div>
+
+<!-- ── ORDER SUCCESS MODAL ── -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="big">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your delicious meal is being prepared and will arrive in approximately <strong style="color:var(--accent)">25–35 minutes</strong>. Hang tight!</p>
+    <button class="modal-close" onclick="closeModal()">Awesome, thanks!</button>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <p><strong>QuickBite</strong> — Interactive Delivery Web Application</p>
+  <p>Built with raw HTML · CSS · JavaScript &nbsp;|&nbsp; Smart Local Storage Persistence</p>
+  <p style="margin-top:6px;">© 2025 College Project · All Rights Reserved</p>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
